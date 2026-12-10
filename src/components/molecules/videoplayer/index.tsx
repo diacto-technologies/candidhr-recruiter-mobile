@@ -2,11 +2,9 @@ import React, { useRef, useState, useEffect, useMemo } from "react";
 import {
   View,
   TouchableOpacity,
-  Pressable,
   StyleSheet,
   ActivityIndicator,
   Text,
-  Dimensions,
   Modal,
   Platform,
   PanResponder,
@@ -21,7 +19,6 @@ import { pauseVideoIcon } from "../../../assets/svg/pausevideo";
 import { expandIcon } from "../../../assets/svg/expand";
 import { playVideoIcon } from "../../../assets/svg/playvideoIcon";
 import { muteVolumeIcon } from "../../../assets/svg/mutevoulme";
-import { colors } from "../../../theme/colors";
 import { styles } from "./styles";
 import { VideoPlayerBoxProps } from "./videoplayer.d";
 
@@ -64,26 +61,6 @@ export default function VideoPlayerBox({
   const [loading, setLoading] = useState(true);
   const [isBuffering, setIsBuffering] = useState(false);
 
-  const bufferConfig = useMemo(
-    () => ({
-      minBufferMs: 2500,
-      maxBufferMs: 5000,
-      bufferForPlaybackMs: 500,
-      bufferForPlaybackAfterRebufferMs: 1000,
-      cacheSizeMB: 200,
-    }),
-    []
-  );
-
-  const videoSource = useMemo(() => {
-    if (!source) return undefined;
-    return {
-      uri: source,
-      shouldCache: true,
-      bufferConfig,
-    };
-  }, [source, bufferConfig]);
-
   const isSlidingRef = useRef(false);
   const sliderRef = useRef<View>(null);
   const sliderWidthRef = useRef(0);
@@ -98,7 +75,7 @@ export default function VideoPlayerBox({
   const dragStartTimeRef = useRef(0);
   const wasLockedRef = useRef(false);
   const chapterLockUntilRef = useRef<number>(0);
-
+  
   const effectiveDuration = useMemo(() => {
     // When playing the full continuous video from start or with chapters,
     // the loaded video file's actual duration is the true duration.
@@ -453,7 +430,7 @@ export default function VideoPlayerBox({
         <>
           <Video
             ref={videoRef}
-            source={videoSource}
+            source={{ uri: source }}
             style={[styles.video, fullscreen && styles.videoFullscreen]}
             paused={isPaused}
             muted={isMuted}
@@ -461,9 +438,6 @@ export default function VideoPlayerBox({
             fullscreen={false}
             fullscreenAutorotate={false}
             fullscreenOrientation="landscape"
-            bufferConfig={bufferConfig}
-            automaticallyWaitsToMinimizeStalling={false}
-            preferredForwardBufferDuration={2}
             preventsDisplaySleepDuringVideoPlayback={true}
             shutterColor="transparent"
             poster={poster}
