@@ -932,8 +932,8 @@ const AssessmentsDetailsV2 = ({ style }: Props) => {
                                   }}
                                 >
                                   <View style={{ flex: 1, paddingRight: 10, gap: 4 }}>
-                                    <Typography variant="semiBoldTxtmd" color={colors.brand[600]}>
-                                      {isExpanded ? 'Hide AI Analysis' : 'View AI Analysis'}
+                                    <Typography variant="semiBoldTxtxl" color={colors.brand[600]}>
+                                      {!isExpanded ? 'Hide AI Analysis' : 'View AI Analysis'}
                                     </Typography>
                                   </View>
 

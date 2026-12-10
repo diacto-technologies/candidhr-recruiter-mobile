@@ -125,88 +125,96 @@ export default function ResumeScreening() {
         <ApplicantTabStatus label="Stages" stage={resumeStage} />
 
         <Card style={{ gap: 4, flex: 1, width: '100%' }}>
-          <View style={{ paddingHorizontal: 16, paddingBottom: 10, paddingTop: 12, }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Button
-                variant="outline"
-                borderRadius={8}
-                borderWidth={1}
-                borderColor={colors.brand[200]}
-                buttonColor={colors.brand[25]}
-                textColor={colors.brand[700]}
-                startIcon={
-                  <Feather
-                    name="refresh-cw"
-                    size={13}
-                    color={colors.brand[700]}
-                  />
-                }
-                size={30}
-                paddingHorizontal={5}
-                style={{ flex: 1 }}
-                textVariant="mediumTxtxs"
-                onPress={() => {
-                  if (application?.id && !loadingParseResume) {
-                    dispatch(parseResumeRequestAction(application.id));
-                  }
-                }}
-                disabled={!application?.id || loadingParseResume}
-              >
-                {loadingParseResume ? 'Recomputing…' : 'Recompute'}
-              </Button>
-              {(PERMISSIONS.UPDATE_RESUME_SCREENING_STATUS) &&
-                !!resumeSessionLog?.id && (
+          <View style={{ paddingHorizontal: 16, paddingBottom: 10 }}>
+            <View style={styles.reviewRow}>
+              <View style={{ flex: 1 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                  {/* <Typography variant="regularTxtxs" style={{ paddingRight: 5 }}>
+                    Details:
+                  </Typography> */}
                   <Button
                     variant="outline"
                     borderRadius={8}
                     borderWidth={1}
-                    borderColor={isReviewed ? colors.success[200] : colors.brand[200]}
-                    buttonColor={isReviewed ? colors.success[25] : colors.brand[25]}
-                    textColor={isReviewed ? colors.success[700] : colors.brand[700]}
+                    borderColor={colors.brand[200]}
+                    buttonColor={colors.brand[25]}
+                    textColor={colors.brand[700]}
                     startIcon={
-                      <Ionicons
-                        name="checkmark"
-                        size={14}
-                        color={isReviewed ? colors.success[700] : colors.brand[700]}
+                      <Feather
+                        name="refresh-cw"
+                        size={13}
+                        color={colors.brand[700]}
                       />
                     }
-                    size={30}
-                    paddingHorizontal={8}
+                    size={25}
+                    paddingHorizontal={5}
                     style={{ flex: 1 }}
                     textVariant="mediumTxtxs"
                     onPress={() => {
-                      if (resumeSessionLog?.id && !isReviewed && !loadingMarkReviewed) {
-                        dispatch(markSessionAsReviewedRequestAction(resumeSessionLog.id));
+                      if (application?.id && !loadingParseResume) {
+                        dispatch(parseResumeRequestAction(application.id));
                       }
                     }}
-                    disabled={!resumeSessionLog?.id || isReviewed || loadingMarkReviewed}
+                    disabled={!application?.id || loadingParseResume}
                   >
-                    {loadingMarkReviewed
-                      ? 'Marking…'
-                      : isReviewed
-                        ? 'Review completed'
-                        : 'Mark as Reviewed'}
+                    {loadingParseResume ? 'Recomputing…' : 'Recompute'}
                   </Button>
-                )}
-            </View>
-            {(resumeSessionLog?.action_taken_by?.name || resumeSessionLog?.action_taken_at) && (
-              <View style={{ alignItems: 'flex-end', marginTop: 6, gap: 4 }}>
-                {resumeSessionLog?.action_taken_by?.name && (
-                  <Typography variant="regularTxtxs">
-                    Reviewed by {resumeSessionLog.action_taken_by.name}
-                  </Typography>
-                )}
-                {!!resumeSessionLog?.action_taken_at && (
-                  <Typography variant="regularTxtxs">
-                    {formatMonDDYYYY(
-                      resumeSessionLog.action_taken_at,
-                      "DD MMM YYYY HH:mm",
-                      "IST"
-                    )}
-                  </Typography>
-                )}
+                </View>
               </View>
-            )}
+              <View style={{ gap: 4, alignItems: 'flex-end' }}>
+                {(PERMISSIONS.UPDATE_RESUME_SCREENING_STATUS) &&
+                  <>
+                    {!!resumeSessionLog?.id &&
+                      <Button
+                        variant="outline"
+                        borderRadius={20}
+                        borderWidth={1}
+                        borderColor={isReviewed ? colors.success[200] : colors.brand[200]}
+                        buttonColor={isReviewed ? colors.success[25] : colors.brand[25]}
+                        textColor={isReviewed ? colors.success[700] : colors.brand[700]}
+                        startIcon={
+                          <Ionicons
+                            name="checkmark"
+                            size={14}
+                            color={isReviewed ? colors.success[700] : colors.brand[700]}
+                          />
+                        }
+                        size={30}
+                        paddingHorizontal={10}
+                        style={{ flex: 1 }}
+                        textVariant="mediumTxtxs"
+                        onPress={() => {
+                          if (resumeSessionLog?.id && !isReviewed && !loadingMarkReviewed) {
+                            dispatch(markSessionAsReviewedRequestAction(resumeSessionLog.id));
+                          }
+                        }}
+                        disabled={!resumeSessionLog?.id || isReviewed || loadingMarkReviewed}
+                      >
+                        {loadingMarkReviewed
+                          ? 'Marking…'
+                          : isReviewed
+                            ? 'Review completed'
+                            : 'Mark as Reviewed'}
+                      </Button>
+                    }
+                  </>
+                }
+                {resumeSessionLog?.action_taken_by?.name && (
+                  <>
+                    <Typography variant="regularTxtxs">
+                      Reviewed by {resumeSessionLog?.action_taken_by?.name}
+                    </Typography>
+                  </>
+                )}
+                <Typography variant="regularTxtxs">
+                  {formatMonDDYYYY(
+                    resumeSessionLog?.action_taken_at,
+                    "DD MMM YYYY HH:mm",
+                    "IST"
+                  )}
+                </Typography>
+              </View>
+            </View>
           </View>
         </Card>
         <ResumeScore
